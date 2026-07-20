@@ -83,3 +83,4 @@ poetry run pytest tests/
    curl -X POST -H "X-Admin-Key: admin_super_secret_key_123" \
      http://localhost:8000/api/v1/admin/pipeline/trigger
    ```
+<img width="1855" height="888" alt="image" src="https://github.com/user-attachments/assets/dcf633f0-5044-46c4-b9c6-fd3c4ef93bbe" />
