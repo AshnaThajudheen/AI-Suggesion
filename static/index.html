@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Suggestion Engine Control Center</title>
+    <!-- Outfit & Inter Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="stars-overlay"></div>
+    <div class="glow-container">
+        <div class="glow-ball rgb-cyan"></div>
+        <div class="glow-ball rgb-purple"></div>
+    </div>
+
+    <div class="dashboard-wrapper">
+        <!-- Header -->
+        <header class="app-header animate-fade-in">
+            <div class="header-logo">
+                <i class="fa-solid fa-brain-circuit brain-glow"></i>
+                <div>
+                    <h1>ANTIGRAVITY</h1>
+                    <p>AI Suggestion Engine Control Center</p>
+                </div>
+            </div>
+            <div class="auth-config">
+                <div class="input-glow-group">
+                    <i class="fa-solid fa-key icon-auth"></i>
+                    <input type="text" id="api-key-input" value="test_api_key_123" placeholder="Enter API Key...">
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Layout -->
+        <main class="dashboard-grid">
+            
+            <!-- Left Panel: Playground -->
+            <section class="playground-card glassmorphism animate-slide-up">
+                <div class="card-header">
+                    <h2><i class="fa-solid fa-keyboard text-gradient-cyan"></i> Suggestion Engine Playground</h2>
+                    <p>Test real-time predictions and vector suggestions</p>
+                </div>
+
+                <!-- Word Autocomplete Section -->
+                <div class="engine-section">
+                    <label for="word-input"><i class="fa-solid fa-font"></i> Real-time Word Autocomplete (ES Engine)</label>
+                    <div class="input-glow-group">
+                        <input type="text" id="word-input" autocomplete="off" placeholder="Start typing (e.g. comp, bill, ref)...">
+                        <i class="fa-solid fa-search input-search-icon"></i>
+                    </div>
+                    <div id="word-suggestions" class="suggestions-list">
+                        <!-- Word chips dynamically generated here -->
+                        <div class="placeholder-suggestion">Begin typing to see suggestions...</div>
+                    </div>
+                </div>
+
+                <!-- Sentence Suggestions Section -->
+                <div class="engine-section margin-top-2">
+                    <label for="sentence-input"><i class="fa-solid fa-message"></i> Semantic Sentence Suggestions (Hybrid Score Fusion)</label>
+                    <div class="input-glow-group">
+                        <input type="text" id="sentence-input" autocomplete="off" placeholder="Type a sentence context (e.g. I want to raise, technical)...">
+                        <button id="btn-search-sentence" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                    <div id="sentence-suggestions" class="suggestions-list font-inter">
+                        <div class="placeholder-suggestion">Enter context and click search or press Enter...</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Telemetry & Pipeline -->
+            <section class="telemetry-card glassmorphism animate-slide-up delay-1">
+                <!-- Systems health check -->
+                <div class="card-header border-bottom">
+                    <h2><i class="fa-solid fa-gauge-high text-gradient-purple"></i> Telemetry & System Health</h2>
+                    <p>Real-time backend nodes connection status</p>
+                </div>
+                
+                <div class="health-grid">
+                    <div class="health-node-card" id="node-mysql">
+                        <div class="node-icon"><i class="fa-solid fa-database"></i></div>
+                        <div class="node-info">
+                            <h3>MySQL</h3>
+                            <div class="status-indicator status-pending">
+                                <span class="pulse-dot"></span> <span class="status-label">PINGING...</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="health-node-card" id="node-elasticsearch">
+                        <div class="node-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+                        <div class="node-info">
+                            <h3>Elasticsearch</h3>
+                            <div class="status-indicator status-pending">
+                                <span class="pulse-dot"></span> <span class="status-label">PINGING...</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="health-node-card" id="node-qdrant">
+                        <div class="node-icon"><i class="fa-solid fa-network-wired"></i></div>
+                        <div class="node-info">
+                            <h3>Qdrant DB</h3>
+                            <div class="status-indicator status-pending">
+                                <span class="pulse-dot"></span> <span class="status-label">PINGING...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Action Card -->
+                <div class="admin-control-section margin-top-2 border-top">
+                    <div class="card-header padding-top-2">
+                        <h2><i class="fa-solid fa-gears text-gradient-cyan"></i> Daily Learning Pipeline</h2>
+                        <p>Trigger MySQL complaints parsing, embedding calculation, and index synchronizer manually.</p>
+                    </div>
+                    <button id="btn-trigger-pipeline" class="btn btn-purple btn-full"><i class="fa-solid fa-bolt"></i> Manual Pipeline Trigger</button>
+                    <div id="pipeline-status-log" class="console-log margin-top-1 font-inter">
+                        <div class="console-line text-muted">Pipeline console ready. Click trigger to execute.</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Score Breakdown Modal -->
+    <div id="score-modal" class="modal-overlay">
+        <div class="modal-card glassmorphism">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-chart-simple text-gradient-cyan"></i> Score Fusion Formula Analysis</h3>
+                <button class="modal-close-btn" id="btn-close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body font-inter">
+                <div class="formula-intro">
+                    The Suggestion Engine applies a strict linear score fusion to combine multiple dimensions:
+                </div>
+                <div class="math-formula">
+                    $$\text{Score} = 0.40 \times \text{Semantic} + 0.30 \times \text{Keyword} + 0.20 \times \text{Usage} + 0.10 \times \text{Recency}$$
+                </div>
+                <div class="score-breakdown-details">
+                    <div class="breakdown-stat-row">
+                        <span class="stat-label">Semantic Similarity (Qdrant Cosine)</span>
+                        <div class="stat-progress-bar"><div class="bar-fill rgb-cyan" style="width: 40%"></div></div>
+                        <span class="stat-weight">40%</span>
+                    </div>
+                    <div class="breakdown-stat-row">
+                        <span class="stat-label">Keyword Match (Elasticsearch BM25)</span>
+                        <div class="stat-progress-bar"><div class="bar-fill rgb-purple" style="width: 30%"></div></div>
+                        <span class="stat-weight">30%</span>
+                    </div>
+                    <div class="breakdown-stat-row">
+                        <span class="stat-label">Usage Frequency (MySQL log scale)</span>
+                        <div class="stat-progress-bar"><div class="bar-fill rgb-pink" style="width: 20%"></div></div>
+                        <span class="stat-weight">20%</span>
+                    </div>
+                    <div class="breakdown-stat-row">
+                        <span class="stat-label">Recency freshness (decay over time)</span>
+                        <div class="stat-progress-bar"><div class="bar-fill rgb-orange" style="style: 10%"></div></div>
+                        <span class="stat-weight">10%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <!-- Katex Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+    <script src="/app.js"></script>
+</body>
+</html>

@@ -223,3 +223,12 @@ async def health_check(
         qdrant=qdrant_status,
         mysql=mysql_status
     )
+
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+
+@app.get("/")
+async def get_index():
+    return FileResponse("static/index.html")
+
+app.mount("/", StaticFiles(directory="static"), name="static")
