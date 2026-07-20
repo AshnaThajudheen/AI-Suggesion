@@ -1,0 +1,4 @@
+FROM elasticsearch:8.12.0
+
+# Install the analysis-phonetic plugin for Metaphone phonetic matching
+RUN bin/elasticsearch-plugin install --batch analysis-phonetic
